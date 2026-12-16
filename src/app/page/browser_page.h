@@ -16,6 +16,7 @@
 #include "app/page/folder_view_controller.h"
 #include "app/page/location_bar_controller.h"
 #include "app/page/menu_controller.h"
+#include "app/page/metadata_controller.h"
 #include "app/page/mount_controller.h"
 #include "app/page/operations_controller.h"
 #include "app/page/page_context.h"
@@ -451,6 +452,7 @@ private:
   DialogDropdown m_dialogDropdown{*this, m_connection, m_renderer};
   TrashController m_trashController{*this};
   RecentController m_recentController;
+  MetadataController m_metadataController{*this};
   FolderViewController m_folderView{*this, m_folderViews, m_browser, m_miller};
   RenameController m_renameController{*this, m_pins};
   FolderIconController m_folderIconController{*this, m_icons};

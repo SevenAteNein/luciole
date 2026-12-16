@@ -199,6 +199,13 @@ namespace {
         && entry.access.read.value_or(true)
         && (entry.type == FileType::Regular || entry.type == FileType::Directory || entry.symlink);
   }
+  // Delete Metadata writes a cleaned copy of each regular local file beside it.
+  bool metadataCleanable(const DirectoryEntry& entry) {
+    return entry.type == FileType::Regular
+        && entry.location().nativePath().has_value()
+        && !entry.location().isTrash()
+        && entry.access.read.value_or(true);
+  }
   bool extractableArchives(const C& c, const R& r) { return !r.targets.empty() && all(c, r, extractableArchive); }
   // A Recent item counts as the archive it stands for, so opening one browses it as in its own folder.
   bool browsableArchive(const C& c, const R& r) {
@@ -962,6 +969,17 @@ namespace {
                  "actions.app.disk-usage-remote"
              );
            }},
+      {.action = A::DeleteMetadata,
+       .labelKey = "actions.metadata.delete",
+       .glyph = "eraser",
+       .scope = S::Targets,
+       .rule =
+           [](const C& c, const R& r) {
+             if (c.operationsBusy) {
+               return unavailable("actions.operation.busy");
+             }
+             return require(all(c, r, metadataCleanable), "actions.metadata.needs-files");
+           }},
       {.action = A::KeyboardShortcuts,
        .labelKey = "actions.app.keyboard-shortcuts",
        .glyph = "keyboard",
@@ -1109,6 +1127,7 @@ bool luciole::chooserAction(BrowserAction action) {
   case A::OpenCurrentAdmin:
   case A::LeaveAdmin:
   case A::DiskUsage:
+  case A::DeleteMetadata:
     return false;
   }
   return false;
@@ -1209,6 +1228,7 @@ bool luciole::recentAction(BrowserAction action) {
   case A::OpenAdmin:
   case A::OpenCurrentAdmin:
   case A::DiskUsage:
+  case A::DeleteMetadata:
     return false;
   }
   return false;

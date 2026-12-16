@@ -343,6 +343,12 @@ std::vector<ContextMenuControlEntry> MenuController::itemMenuEntries(const lucio
     entries.back().label = one ? i18n::tr("common.rename") : i18n::tr("actions.menu.rename");
     add(Action::CreateLink);
     add(Action::Compress);
+    if (std::ranges::all_of(request.targets, [&model](const auto& target) {
+          const auto* entry = model.entry(target.id);
+          return entry && entry->type == luciole::FileType::Regular;
+        })) {
+      add(Action::DeleteMetadata);
+    }
     addSeparator(entries);
   }
   const auto deletion = luciole::itemMenuDeletionActions(

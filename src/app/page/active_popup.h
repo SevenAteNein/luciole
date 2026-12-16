@@ -17,6 +17,7 @@ public:
     PatternSelection,
     EmptyTrash,
     ClearRecent,
+    DeleteMetadata,
     CreateItem,
     Link,
     BatchRename,
