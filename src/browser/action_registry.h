@@ -106,6 +106,7 @@ namespace luciole {
     OpenCurrentAdmin,
     LeaveAdmin,
     DiskUsage,
+    DeleteMetadata,
     KeyboardShortcuts
   };
   // KeyboardShortcuts stays the last enumerator.

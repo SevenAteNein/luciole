@@ -41,6 +41,10 @@
   bubblewrap,
   poppler-utils,
   _7zz,
+  mat2,
+  exiftool,
+  exiv2,
+  qpdf,
   nlohmann_json,
   tomlplusplus,
   autoAddDriverRunpath,
@@ -190,6 +194,11 @@ stdenv.mkDerivation (finalAttrs: {
           bubblewrap
           poppler-utils
           _7zz
+          # Delete Metadata
+          mat2
+          exiftool
+          exiv2
+          qpdf
         ]
       }" \
       --suffix GIO_EXTRA_MODULES : "${

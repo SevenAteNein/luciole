@@ -1846,6 +1846,8 @@ void BrowserPage::runAction(
       }},
       {Action::DiskUsage,
        [](BrowserPage& page, const Call& call) { page.m_diskUsageController.open(*call.request.folder); }},
+      {Action::DeleteMetadata,
+       [](BrowserPage& page, const Call& call) { page.m_metadataController.open(call.targets); }},
       {Action::KeyboardShortcuts, [](BrowserPage& page, const Call&) { page.m_shortcutsController.open(); }},
   });
   static_assert(luciole::actionTableInOrder(kHandlers));
