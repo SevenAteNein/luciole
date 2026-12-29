@@ -1995,6 +1995,7 @@ void BrowserPage::runAction(
       {Action::ClosePane, [](BrowserPage& page, const Call&) {
         page.requestWorkspace(WorkspaceCommand::ClosePane, std::nullopt, std::nullopt);
       }},
+      {Action::Share, [](BrowserPage& page, const Call& call) { page.shareTargets(call.targets); }},
       {Action::KeyboardShortcuts, [](BrowserPage& page, const Call&) { page.m_shortcutsController.open(); }},
   });
   static_assert(luciole::actionTableInOrder(kHandlers));
@@ -2034,6 +2035,20 @@ void BrowserPage::copyPaths(
   } else {
     m_clipboard.setClipboardText(std::move(text));
   }
+}
+
+void BrowserPage::shareTargets(const std::vector<luciole::DirectoryEntry>& targets) {
+  const auto application = luciole::FileLauncher::applicationById(settings().shareApplication);
+  if (!application) {
+    setActionMessage(i18n::tr("actions.share.not-installed"));
+    return;
+  }
+  std::vector<luciole::Location> locations;
+  locations.reserve(targets.size());
+  for (const auto& target : targets) {
+    locations.push_back(target.location());
+  }
+  m_launcher.openWith(locations, *application);
 }
 
 void BrowserPage::openTerminal(const luciole::Location& target) {

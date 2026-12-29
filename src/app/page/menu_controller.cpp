@@ -24,6 +24,7 @@
 #include "fs/entry_access.h"
 #include "i18n/i18n.h"
 #include "platform/desktop_integration.h"
+#include "platform/file_launcher.h"
 #include "platform/terminal_launcher.h"
 #include "render/scene/input_dispatcher.h"
 #include "ui/browser/action_shortcuts.h"
@@ -239,6 +240,12 @@ std::vector<ContextMenuControlEntry> MenuController::itemMenuEntries(const lucio
     add(Action::OpenAdmin);
   }
   add(Action::OpenWith);
+  if (!trash) {
+    if (const auto app = luciole::FileLauncher::applicationById(m_page.settings().shareApplication)) {
+      add(Action::Share);
+      entries.back().label = i18n::tr("actions.share.with", "app", app->name);
+    }
+  }
   if (single && !trash) {
     addRunEntries(entries, request, *single);
   }

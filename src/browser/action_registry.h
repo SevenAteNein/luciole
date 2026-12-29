@@ -111,6 +111,7 @@ namespace luciole {
     SplitView,
     CloseWindow,
     ClosePane,
+    Share,
     KeyboardShortcuts
   };
   // KeyboardShortcuts stays the last enumerator.

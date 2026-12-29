@@ -288,6 +288,7 @@ void SettingsDialog::addGeneralPage() {
   );
   card(i18n::tr("settings.card.terminal"));
   addTerminal();
+  addShareApplication();
 }
 
 void SettingsDialog::addAppearancePage(bool compositorSupportsSSD) {
@@ -750,6 +751,31 @@ void SettingsDialog::addTerminal() {
         }
       },
       std::move(control), i18n::tr("settings.terminal-command.hint")
+  );
+}
+
+void SettingsDialog::addShareApplication() {
+  auto control = std::make_unique<Input>();
+  auto* input = control.get();
+  input->setMinLayoutWidth(180.0F);
+  input->setSize(180.0F, Style::controlHeight);
+  input->setPlaceholder("LocalSend");
+  const auto commit = [this, input] {
+    const auto value = input->value();
+    if (value != m_current.shareApplication) {
+      send(P::ShareApplication, std::optional(value));
+    }
+  };
+  input->setOnSubmit([commit](const std::string&) { commit(); });
+  input->setOnFocusLoss(commit);
+  addRow<std::string>(
+      P::ShareApplication, i18n::tr("settings.share-application.label"),
+      [input](const std::string& value) {
+        if (!input->inputArea()->focused()) {
+          input->setValue(value);
+        }
+      },
+      std::move(control), i18n::tr("settings.share-application.hint")
   );
 }
 

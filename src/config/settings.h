@@ -88,6 +88,8 @@ namespace luciole {
     DetailsColumnWidths columnWidths = kDefaultDetailsColumnWidths;
     ThumbnailOptions thumbnails;
     std::string terminalCommand;
+    // Desktop file id of the application the file menu shares with; empty leaves the entry out.
+    std::string shareApplication;
     KeybindConfig keybinds;
     bool operator==(const BrowserSettings&) const = default;
   };
@@ -210,6 +212,7 @@ namespace luciole {
     ThumbnailMaxFileMib,
     ThumbnailCacheMib,
     TerminalCommand,
+    ShareApplication,
     Keybinds,
     Count
   };
@@ -233,6 +236,7 @@ namespace luciole {
   struct BrowserPreference {
     using Id = BrowserPreferenceId;
     static constexpr PreferenceKey<std::string> TerminalCommand{Id::TerminalCommand};
+    static constexpr PreferenceKey<std::string> ShareApplication{Id::ShareApplication};
     static constexpr PreferenceKey<luciole::ActivationMode> ActivationMode{Id::ActivationMode};
     static constexpr PreferenceKey<luciole::TypingMode> TypingMode{Id::TypingMode};
     static constexpr PreferenceKey<luciole::DropAction> DropAction{Id::DropAction};

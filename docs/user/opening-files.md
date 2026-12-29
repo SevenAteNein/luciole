@@ -6,6 +6,8 @@ Open files with the default application, choose another, or run programs.
 
 `Enter` or a double-click opens the file with its associated application. **Open With** in the context menu lets you choose another installed application. It also works on folders, for example to open a project in an editor or IDE; the dialog has no default switch for folders, so it never replaces your file manager.
 
+**Share with …** in the context menu hands the selected files and folders to one application of your choice, such as LocalSend. Name its desktop file under **Settings → General → Share with** or as `share_application` in the [configuration](configuration.md); without one, or when it is not installed, the entry does not show.
+
 A single native application binary with executable permission runs directly, including a link to one. Text scripts keep opening in their associated editor, even with executable permission.
 
 ## Run a program

@@ -199,6 +199,13 @@ namespace {
         && entry.access.read.value_or(true)
         && (entry.type == FileType::Regular || entry.type == FileType::Directory || entry.symlink);
   }
+  // Another application gets the paths, so the items have to be on this computer.
+  bool shareable(const DirectoryEntry& entry) {
+    return (entry.type == FileType::Regular || entry.type == FileType::Directory)
+        && entry.location().nativePath().has_value()
+        && !entry.location().isTrash()
+        && entry.access.read.value_or(true);
+  }
   bool extractableArchives(const C& c, const R& r) { return !r.targets.empty() && all(c, r, extractableArchive); }
   // A Recent item counts as the archive it stands for, so opening one browses it as in its own folder.
   bool browsableArchive(const C& c, const R& r) {
@@ -967,6 +974,14 @@ namespace {
       {.action = A::SplitView, .labelKey = "actions.menu.split-view", .glyph = "columns", .keybind = K::SplitView},
       {.action = A::CloseWindow, .labelKey = "actions.menu.close-window", .glyph = "x", .keybind = K::CloseWindow},
       {.action = A::ClosePane, .labelKey = "actions.menu.close-pane", .glyph = "layout-sidebar-right", .keybind = K::ClosePane},
+      {.action = A::Share,
+       .labelKey = "actions.share.title",
+       .glyph = "share",
+       .scope = S::Targets,
+       .rule =
+           [](const C& c, const R& r) {
+             return require(!r.targets.empty() && all(c, r, shareable), "actions.share.needs-local");
+           }},
       {.action = A::KeyboardShortcuts,
        .labelKey = "actions.app.keyboard-shortcuts",
        .glyph = "keyboard",
@@ -1119,6 +1134,7 @@ bool luciole::chooserAction(BrowserAction action) {
   case A::CloseWindow:
   case A::ClosePane:
   case A::DiskUsage:
+  case A::Share:
     return false;
   }
   return false;
@@ -1224,6 +1240,7 @@ bool luciole::recentAction(BrowserAction action) {
   case A::OpenAdmin:
   case A::OpenCurrentAdmin:
   case A::DiskUsage:
+  case A::Share:
     return false;
   }
   return false;
