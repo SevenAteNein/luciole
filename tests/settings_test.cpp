@@ -91,6 +91,14 @@ namespace {
     }
   }
 
+  void testShareApplication() {
+    Fixture fixture;
+    luciole::ConfigService service(fixture.paths());
+    TEST_CHECK(service.reload() && service.settings().browser.shareApplication.empty());
+    fixture.write("config.toml", "[browser]\nshare_application = \"LocalSend\"\n");
+    TEST_CHECK(service.reload() && service.settings().browser.shareApplication == "LocalSend");
+  }
+
   void testTerminalCommand() {
     Fixture fixture;
     luciole::ConfigService service(fixture.paths());
@@ -2030,6 +2038,7 @@ int main() {
   try {
     testBackgroundOpacity();
     testCornerRadiusScale();
+    testShareApplication();
     testTerminalCommand();
     testSchemaAndDiagnostics();
     testPresentationSettings();

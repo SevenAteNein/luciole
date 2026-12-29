@@ -43,6 +43,7 @@ private:
   );
   void addToolbar();
   void addTerminal();
+  void addShareApplication();
   void addGeneralPage();
   void addAppearancePage(bool compositorSupportsSSD);
   void addViewsPage();

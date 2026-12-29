@@ -199,6 +199,13 @@ namespace {
         && entry.access.read.value_or(true)
         && (entry.type == FileType::Regular || entry.type == FileType::Directory || entry.symlink);
   }
+  // Another application gets the paths, so the items have to be on this computer.
+  bool shareable(const DirectoryEntry& entry) {
+    return (entry.type == FileType::Regular || entry.type == FileType::Directory)
+        && entry.location().nativePath().has_value()
+        && !entry.location().isTrash()
+        && entry.access.read.value_or(true);
+  }
   // Delete Metadata writes a cleaned copy of each regular local file beside it.
   bool metadataCleanable(const DirectoryEntry& entry) {
     return entry.type == FileType::Regular
@@ -980,6 +987,14 @@ namespace {
              }
              return require(all(c, r, metadataCleanable), "actions.metadata.needs-files");
            }},
+      {.action = A::Share,
+       .labelKey = "actions.share.title",
+       .glyph = "share",
+       .scope = S::Targets,
+       .rule =
+           [](const C& c, const R& r) {
+             return require(!r.targets.empty() && all(c, r, shareable), "actions.share.needs-local");
+           }},
       {.action = A::KeyboardShortcuts,
        .labelKey = "actions.app.keyboard-shortcuts",
        .glyph = "keyboard",
@@ -1128,6 +1143,7 @@ bool luciole::chooserAction(BrowserAction action) {
   case A::LeaveAdmin:
   case A::DiskUsage:
   case A::DeleteMetadata:
+  case A::Share:
     return false;
   }
   return false;
@@ -1229,6 +1245,7 @@ bool luciole::recentAction(BrowserAction action) {
   case A::OpenCurrentAdmin:
   case A::DiskUsage:
   case A::DeleteMetadata:
+  case A::Share:
     return false;
   }
   return false;

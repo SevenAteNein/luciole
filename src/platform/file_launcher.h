@@ -5,6 +5,8 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
+#include <string>
 #include <vector>
 
 using GAppInfo = struct _GAppInfo;
@@ -43,6 +45,8 @@ namespace luciole {
     // Explicit system MIME association change; does not launch a file.
     void setDefault(std::string mime, ApplicationChoice application, std::function<void(std::string)> callback);
     void cancelApplications();
+    // The installed application with this desktop file id ("LocalSend" or "LocalSend.desktop").
+    static std::optional<ApplicationChoice> applicationById(std::string id);
     void openWith(const Location& location, const ApplicationChoice& application);
     void openWith(const std::vector<Location>& locations, const ApplicationChoice& application);
     void setChangedCallback(std::function<void(const std::string&)> callback);

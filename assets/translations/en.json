@@ -246,6 +246,12 @@
       "single-choice": "Only one item can be chosen.",
       "too-many": "Select at most 4096 native items from an available listing."
     },
+    "share": {
+      "needs-local": "Only files and folders on this computer can be shared",
+      "not-installed": "The application to share with is not installed",
+      "title": "Share…",
+      "with": "Share with {app}"
+    },
     "sort": {
       "ascending": "Ascending",
       "descending": "Descending",
@@ -2182,6 +2188,10 @@
     "selection-gutters": {
       "hint": "Keep visible gaps between adjacent selected tiles",
       "label": "Selection Gutters"
+    },
+    "share-application": {
+      "hint": "Desktop file name of the application the file menu shares with; empty hides the entry",
+      "label": "Share with"
     },
     "show-backups": {
       "hint": "Files whose names end in ~",

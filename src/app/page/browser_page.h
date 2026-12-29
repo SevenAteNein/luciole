@@ -253,6 +253,7 @@ private:
   void
   copyPaths(Action action, const luciole::ActionRequest& request, const std::vector<luciole::DirectoryEntry>& targets);
   void openTerminal(const luciole::Location& target);
+  void shareTargets(const std::vector<luciole::DirectoryEntry>& targets);
   void sortAction(Action action);
   void openTargets(const std::vector<luciole::DirectoryEntry>& targets);
   void recordUse(const luciole::DirectoryEntry& file);

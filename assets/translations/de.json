@@ -246,6 +246,12 @@
       "single-choice": "Es kann nur ein Element ausgewählt werden.",
       "too-many": "Wähle höchstens 4096 native Elemente aus einer verfügbaren Liste aus."
     },
+    "share": {
+      "needs-local": "Nur Dateien und Ordner auf diesem Computer lassen sich teilen",
+      "not-installed": "Die App zum Teilen ist nicht installiert",
+      "title": "Teilen…",
+      "with": "Mit {app} teilen"
+    },
     "sort": {
       "ascending": "Aufsteigend",
       "descending": "Absteigend",
@@ -2182,6 +2188,10 @@
     "selection-gutters": {
       "hint": "Sichtbare Abstände zwischen benachbarten ausgewählten Kacheln behalten",
       "label": "Auswahlabstände"
+    },
+    "share-application": {
+      "hint": "Name der Desktop-Datei der App, mit der das Dateimenü teilt; leer blendet den Eintrag aus",
+      "label": "Teilen mit"
     },
     "show-backups": {
       "hint": "Dateien, deren Namen auf ~ enden",
